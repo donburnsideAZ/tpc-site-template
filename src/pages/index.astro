@@ -1,0 +1,26 @@
+---
+// Home page. The words come from src/site.config.ts.
+import Base from "../layouts/Base.astro";
+import Screenshots from "../components/Screenshots.astro";
+import { site } from "../site.config";
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge">{site.status}</span>
+      <h1>{site.longName}</h1>
+      <p>{site.tagline}</p>
+      <a class="btn" href="/download/">Get {site.name}</a>
+      <a class="btn secondary" href="/docs/">Read the docs</a>
+    </div>
+  </section>
+  <Screenshots />
+  <section class="wrap features">
+    {site.features.map((f) => (
+      <div class="card">
+        <h2>{f.title}</h2>
+        <p>{f.text}</p>
+      </div>
+    ))}
+  </section>
+</Base>

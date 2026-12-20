@@ -1,0 +1,60 @@
+---
+// A row of screenshots. Click one to see it full size (lightbox).
+// The list lives in src/site.config.ts. A screenshot only shows
+// once its file exists in public/images/, so nothing breaks before then.
+import { existsSync } from "node:fs";
+import { site } from "../site.config";
+
+const shots = (site.screenshots ?? []).filter((s) => existsSync("public" + s.file));
+---
+{shots.length > 0 && (
+  <section class="wrap shots" aria-label="Screenshots">
+    {shots.map((s, i) => (
+      <figure>
+        <button type="button" class="shot-thumb" data-index={i} aria-label={`View larger: ${s.caption}`}>
+          <img src={s.file} alt={s.alt} loading="lazy" />
+        </button>
+        <figcaption>{s.caption}</figcaption>
+      </figure>
+    ))}
+  </section>
+)}
+
+{shots.length > 0 && (
+  <dialog class="lightbox" aria-label="Screenshot viewer">
+    <button type="button" class="lb-close" aria-label="Close">×</button>
+    {shots.length > 1 && <button type="button" class="lb-prev" aria-label="Previous">‹</button>}
+    <figure>
+      <img class="lb-img" src="" alt="" />
+      <figcaption class="lb-caption"></figcaption>
+    </figure>
+    {shots.length > 1 && <button type="button" class="lb-next" aria-label="Next">›</button>}
+  </dialog>
+)}
+
+<script define:vars={{ shots }}>
+  const box = document.querySelector(".lightbox");
+  if (box) {
+    const img = box.querySelector(".lb-img");
+    const cap = box.querySelector(".lb-caption");
+    let current = 0;
+    const show = (i) => {
+      current = (i + shots.length) % shots.length;
+      img.src = shots[current].file;
+      img.alt = shots[current].alt;
+      cap.textContent = shots[current].caption;
+    };
+    document.querySelectorAll(".shot-thumb").forEach((b) =>
+      b.addEventListener("click", () => { show(Number(b.dataset.index)); box.showModal(); })
+    );
+    box.querySelector(".lb-close").addEventListener("click", () => box.close());
+    box.querySelector(".lb-prev")?.addEventListener("click", () => show(current - 1));
+    box.querySelector(".lb-next")?.addEventListener("click", () => show(current + 1));
+    // Click the dark area around the picture to close.
+    box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+  }
+</script>

@@ -1,0 +1,36 @@
+---
+import "../styles/global.css";
+import { site } from "../site.config";
+
+interface Props { title?: string; description?: string; }
+const { title, description = site.tagline } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : site.longName;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => href === "/" ? path === "/" : path.startsWith(href);
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, site.url)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">{site.name}</a>
+        <nav class="site-nav">
+          {site.nav.map((item) => (
+            <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">© {new Date().getFullYear()} {site.footer}</div>
+    </footer>
+  </body>
+</html>

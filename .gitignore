@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+env/
+
+# TPC (snapshots live in per-machine folders like .tpc-<machine>/snapshots/)
+.tpc*/snapshots/
+
+# Build outputs
+dist/
+build/
+*.spec
+TPC Builds/
+*.exe
+*.app/
+*.zip
+*.dmg
+
+# AI tooling
+.claude/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and databases
+*.log
+*.sqlite
+*.db
+
+# Secrets (keys stay on this computer)
+.env
+.env.*
+!.env.example
+
+# Web site projects
+node_modules/
+.astro/
+
+# TPC per-computer state (preview, keys mode)
+.tpc*/site-state.json

@@ -1,0 +1,18 @@
+---
+// Docs home. It lists every .md file in this folder automatically,
+// sorted by the "order" number at the top of each file.
+import Doc from "../../layouts/Doc.astro";
+import { site } from "../../site.config";
+const pages = Object.values(import.meta.glob("./*.md", { eager: true })) as any[];
+const docs = pages
+  .map((p) => ({ title: p.frontmatter.title, description: p.frontmatter.description, order: p.frontmatter.order ?? 99, url: p.url }))
+  .sort((a, b) => a.order - b.order);
+---
+<Doc frontmatter={{ title: "Documentation" }}>
+  <p>Everything you need to get going with {site.name}. These pages are coming soon.</p>
+  <ul>
+    {docs.map((d) => (
+      <li><a href={d.url + "/"}>{d.title}</a>{d.description && ` — ${d.description}`}</li>
+    ))}
+  </ul>
+</Doc>

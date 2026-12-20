@@ -1,0 +1,11 @@
+// Cloudflare settings for this site. It's a static site, so Cloudflare
+// only serves the built files in ./dist (no server code).
+// Change "name" to a short lowercase name for your product (letters, numbers, dashes).
+{
+  "name": "my-product-site",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

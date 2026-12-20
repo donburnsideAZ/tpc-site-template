@@ -1,0 +1,35 @@
+---
+// Layout for every page in src/pages/docs/*.md
+// A doc page only needs this at the top:
+//   ---
+//   layout: ../../layouts/Doc.astro
+//   title: Page title
+//   order: 3
+//   ---
+import Base from "./Base.astro";
+
+const { frontmatter } = Astro.props;
+const pages = Object.values(
+  import.meta.glob("../pages/docs/*.md", { eager: true })
+) as any[];
+const docs = pages
+  .map((p) => ({ title: p.frontmatter.title, order: p.frontmatter.order ?? 99, url: p.url }))
+  .sort((a, b) => a.order - b.order);
+const path = Astro.url.pathname.replace(/\/$/, "");
+---
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <div class="wrap docs">
+    <aside class="docs-nav">
+      <ul>
+        <li><a href="/docs/" aria-current={path === "/docs" ? "page" : undefined}>Overview</a></li>
+        {docs.map((d) => (
+          <li><a href={d.url + "/"} aria-current={path === d.url ? "page" : undefined}>{d.title}</a></li>
+        ))}
+      </ul>
+    </aside>
+    <article class="doc-body">
+      <h1>{frontmatter.title}</h1>
+      <slot />
+    </article>
+  </div>
+</Base>
